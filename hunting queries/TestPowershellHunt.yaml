@@ -1,0 +1,7 @@
+id: 11111111-2222-3333-4444-555555555555
+name: Lab - Suspicious PowerShell Check
+description: Detects encoded PowerShell commands for multi-workspace lab test.
+query: |
+  SecurityEvent
+  | where EventID == 4688
+  | where CommandLine has "-enc"
