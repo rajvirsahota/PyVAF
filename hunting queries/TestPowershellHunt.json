@@ -1,7 +1,32 @@
-id: 11111111-2222-3333-4444-555555555555
-name: Lab - Suspicious PowerShell Check
-description: Detects encoded PowerShell commands for multi-workspace lab test.
-query: |
-  SecurityEvent
-  | where EventID == 4688
-  | where CommandLine has "-enc"
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workspace": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/savedSearches",
+      "apiVersion": "2020-08-01",
+      "name": "[concat(parameters('workspace'), '/LabSuspiciousPowerShellCheck')]",
+      "properties": {
+        "displayName": "Lab - Suspicious PowerShell Check",
+        "category": "Hunting Queries",
+        "query": "SecurityEvent\n| where EventID == 4688\n| where CommandLine has \"-enc\"",
+        "version": 2,
+        "tags": [
+          {
+            "name": "description",
+            "value": "Detects encoded PowerShell commands for multi-workspace lab test."
+          },
+          {
+            "name": "tactics",
+            "value": "Execution"
+          }
+        ]
+      }
+    }
+  ]
+}
